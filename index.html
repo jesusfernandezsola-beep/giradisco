@@ -50,81 +50,281 @@ button.slot.sel{background:var(--yellow);border-color:var(--yellow);color:var(--
 .reveal .y{font:800 88px/1 var(--cond);font-variant-numeric:tabular-nums}
 .verdict{font:800 32px var(--cond);text-align:center}.ok{color:var(--green)}.ko{color:#ff9c7d}
 .push{margin-top:auto}
+dialog{width:min(90vw,420px);border:2px solid var(--line);border-radius:20px;background:var(--bg);color:var(--cream);padding:22px}dialog::backdrop{background:rgba(5,16,19,.75)}
 @media(prefers-reduced-motion:no-preference){.playing .disc>div{animation:g 3s linear infinite}.playing .disc b{animation:g 3s linear infinite reverse}@keyframes g{to{transform:rotate(360deg)}}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
 'use strict';
 /* ---------- CANCIONES: [año, "artista", "título"]. Añade o quita líneas a tu gusto ---------- */
 const SONGS = [
-[1965,"The Rolling Stones","(I Can't Get No) Satisfaction"],
-[1966,"Los Bravos","Black Is Black"],
-[1968,"Massiel","La, la, la"],
-[1968,"The Beatles","Hey Jude"],
-[1969,"Los Payos","María Isabel"],
-[1971,"Joan Manuel Serrat","Mediterráneo"],
-[1971,"John Lennon","Imagine"],
-[1973,"Mocedades","Eres tú"],
-[1975,"Queen","Bohemian Rhapsody"],
-[1976,"ABBA","Dancing Queen"],
-[1977,"Bee Gees","Stayin' Alive"],
-[1979,"Pink Floyd","Another Brick in the Wall, Pt. 2"],
-[1980,"Nacha Pop","Chica de ayer"],
-[1983,"The Police","Every Breath You Take"],
-[1983,"Eurythmics","Sweet Dreams (Are Made of This)"],
-[1984,"Radio Futura","Escuela de calor"],
-[1984,"Wham!","Wake Me Up Before You Go-Go"],
-[1985,"Hombres G","Venezia"],
-[1985,"a-ha","Take On Me"],
-[1986,"Alaska y Dinarama","A quién le importa"],
-[1986,"Mecano","Cruz de navajas"],
-[1986,"Europe","The Final Countdown"],
-[1987,"Gabinete Caligari","Camino Soria"],
-[1987,"Rick Astley","Never Gonna Give You Up"],
-[1988,"Mecano","Mujer contra mujer"],
-[1990,"Héroes del Silencio","Entre dos tierras"],
-[1991,"Nirvana","Smells Like Teen Spirit"],
-[1991,"R.E.M.","Losing My Religion"],
-[1993,"Los del Río","Macarena"],
-[1995,"Oasis","Wonderwall"],
-[1996,"Jarabe de Palo","La flaca"],
-[1996,"Spice Girls","Wannabe"],
-[1997,"Alejandro Sanz","Corazón partío"],
-[1997,"Céline Dion","My Heart Will Go On"],
-[1998,"Cher","Believe"],
-[1998,"Britney Spears","...Baby One More Time"],
-[1999,"Joaquín Sabina","19 días y 500 noches"],
-[1999,"Estopa","La raja de tu falda"],
-[2000,"Bon Jovi","It's My Life"],
-[2002,"Las Ketchup","Aserejé"],
-[2003,"Fito & Fitipaldis","Soldadito marinero"],
-[2003,"La Oreja de Van Gogh","Rosas"],
-[2003,"The White Stripes","Seven Nation Army"],
-[2003,"Beyoncé","Crazy in Love"],
-[2004,"Juanes","La camisa negra"],
-[2005,"El Canto del Loco","Zapatillas"],
-[2008,"Coldplay","Viva la Vida"],
-[2009,"Black Eyed Peas","I Gotta Feeling"],
-[2010,"Shakira","Waka Waka (This Time for Africa)"],
-[2010,"Adele","Rolling in the Deep"],
-[2012,"PSY","Gangnam Style"],
-[2013,"Daft Punk","Get Lucky"],
-[2014,"Enrique Iglesias","Bailando"],
-[2014,"Mark Ronson","Uptown Funk"],
-[2016,"Alvaro Soler","Sofia"],
-[2017,"Luis Fonsi","Despacito"],
-[2017,"Ed Sheeran","Shape of You"],
-[2018,"ROSALÍA","Malamente"],
-[2019,"The Weeknd","Blinding Lights"],
-[2021,"Rauw Alejandro","Todo de Ti"],
-[2021,"Adele","Easy On Me"],
-[2022,"Chanel","SloMo"],
-[2022,"Bizarrap","Quevedo: Bzrp Music Sessions, Vol. 52"],
-[2023,"Miley Cyrus","Flowers"],
-[2024,"Sabrina Carpenter","Espresso"],
-[2024,"Billie Eilish","BIRDS OF A FEATHER"]
+[1956, "Elvis Presley", "Hound Dog"],
+[1957, "Elvis Presley", "Jailhouse Rock"],
+[1958, "Chuck Berry", "Johnny B. Goode"],
+[1960, "Dúo Dinámico", "Quince años tiene mi amor"],
+[1961, "Ben E. King", "Stand by Me"],
+[1963, "The Beatles", "She Loves You"],
+[1964, "The Animals", "The House of the Rising Sun"],
+[1964, "Roy Orbison", "Oh, Pretty Woman"],
+[1965, "The Rolling Stones", "(I Can't Get No) Satisfaction"],
+[1965, "The Beatles", "Yesterday"],
+[1966, "Los Bravos", "Black Is Black"],
+[1966, "Raphael", "Yo soy aquél"],
+[1966, "The Beach Boys", "Good Vibrations"],
+[1967, "Aretha Franklin", "Respect"],
+[1967, "Procol Harum", "A Whiter Shade of Pale"],
+[1967, "Louis Armstrong", "What a Wonderful World"],
+[1968, "Massiel", "La, la, la"],
+[1968, "The Beatles", "Hey Jude"],
+[1968, "Julio Iglesias", "La vida sigue igual"],
+[1969, "Los Payos", "María Isabel"],
+[1969, "Creedence Clearwater Revival", "Bad Moon Rising"],
+[1969, "Frank Sinatra", "My Way"],
+[1969, "David Bowie", "Space Oddity"],
+[1970, "Nino Bravo", "Te quiero, te quiero"],
+[1970, "Los Diablos", "Un rayo de sol"],
+[1970, "Simon & Garfunkel", "Bridge Over Troubled Water"],
+[1970, "The Beatles", "Let It Be"],
+[1970, "The Jackson 5", "ABC"],
+[1971, "Joan Manuel Serrat", "Mediterráneo"],
+[1971, "John Lennon", "Imagine"],
+[1971, "Camilo Sesto", "Algo de mí"],
+[1971, "Led Zeppelin", "Stairway to Heaven"],
+[1972, "Nino Bravo", "Libre"],
+[1972, "Nino Bravo", "Un beso y una flor"],
+[1972, "Deep Purple", "Smoke on the Water"],
+[1973, "Mocedades", "Eres tú"],
+[1973, "Fórmula V", "Eva María"],
+[1973, "The Rolling Stones", "Angie"],
+[1974, "Jeanette", "Porque te vas"],
+[1974, "ABBA", "Waterloo"],
+[1974, "Carl Douglas", "Kung Fu Fighting"],
+[1975, "Queen", "Bohemian Rhapsody"],
+[1975, "Cecilia", "Un ramito de violetas"],
+[1976, "ABBA", "Dancing Queen"],
+[1976, "Eagles", "Hotel California"],
+[1977, "Bee Gees", "Stayin' Alive"],
+[1977, "Pablo Abraira", "Gavilán o paloma"],
+[1977, "Raffaella Carrà", "Fiesta"],
+[1977, "Queen", "We Will Rock You"],
+[1978, "Camilo Sesto", "Vivir así es morir de amor"],
+[1978, "Gloria Gaynor", "I Will Survive"],
+[1978, "Village People", "Y.M.C.A."],
+[1978, "Boney M.", "Rasputin"],
+[1978, "Dire Straits", "Sultans of Swing"],
+[1979, "Pink Floyd", "Another Brick in the Wall, Pt. 2"],
+[1979, "The Buggles", "Video Killed the Radio Star"],
+[1979, "AC/DC", "Highway to Hell"],
+[1980, "Nacha Pop", "Chica de ayer"],
+[1980, "Blondie", "Call Me"],
+[1980, "AC/DC", "Back in Black"],
+[1980, "Queen", "Another One Bites the Dust"],
+[1981, "Mecano", "Hoy no me puedo levantar"],
+[1981, "Journey", "Don't Stop Believin'"],
+[1981, "Soft Cell", "Tainted Love"],
+[1982, "Mecano", "Me colé en una fiesta"],
+[1982, "Miguel Ríos", "Bienvenidos"],
+[1982, "Survivor", "Eye of the Tiger"],
+[1982, "TOTO", "Africa"],
+[1983, "The Police", "Every Breath You Take"],
+[1983, "Eurythmics", "Sweet Dreams (Are Made of This)"],
+[1983, "Loquillo", "Cadillac solitario"],
+[1983, "Golpes Bajos", "Malos tiempos para la lírica"],
+[1983, "Tino Casal", "Embrujada"],
+[1983, "Cyndi Lauper", "Girls Just Want to Have Fun"],
+[1983, "Bonnie Tyler", "Total Eclipse of the Heart"],
+[1984, "Radio Futura", "Escuela de calor"],
+[1984, "Wham!", "Wake Me Up Before You Go-Go"],
+[1984, "Alaska y Dinarama", "Ni tú ni nadie"],
+[1984, "La Unión", "Lobo-hombre en París"],
+[1984, "Ray Parker Jr.", "Ghostbusters"],
+[1984, "Bruce Springsteen", "Born in the U.S.A."],
+[1984, "Queen", "I Want to Break Free"],
+[1984, "Madonna", "Like a Virgin"],
+[1984, "Alphaville", "Forever Young"],
+[1984, "Modern Talking", "You're My Heart, You're My Soul"],
+[1985, "Hombres G", "Venezia"],
+[1985, "a-ha", "Take On Me"],
+[1985, "Hombres G", "Devuélveme a mi chica"],
+[1985, "Tears for Fears", "Everybody Wants to Rule the World"],
+[1985, "Simple Minds", "Don't You (Forget About Me)"],
+[1986, "Alaska y Dinarama", "A quién le importa"],
+[1986, "Mecano", "Cruz de navajas"],
+[1986, "Europe", "The Final Countdown"],
+[1986, "Gabinete Caligari", "Al calor del amor en un bar"],
+[1986, "El Último de la Fila", "Insurrección"],
+[1986, "Bon Jovi", "Livin' on a Prayer"],
+[1987, "Gabinete Caligari", "Camino Soria"],
+[1987, "Rick Astley", "Never Gonna Give You Up"],
+[1987, "Duncan Dhu", "En algún lugar"],
+[1987, "Tino Casal", "Eloise"],
+[1987, "U2", "With or Without You"],
+[1987, "Whitney Houston", "I Wanna Dance with Somebody (Who Loves Me)"],
+[1987, "Guns N' Roses", "Sweet Child O' Mine"],
+[1987, "Michael Jackson", "Bad"],
+[1988, "Mecano", "Mujer contra mujer"],
+[1988, "Bobby McFerrin", "Don't Worry Be Happy"],
+[1988, "Tracy Chapman", "Fast Car"],
+[1989, "Madonna", "Like a Prayer"],
+[1989, "Kaoma", "Lambada"],
+[1990, "Héroes del Silencio", "Entre dos tierras"],
+[1990, "Sinéad O'Connor", "Nothing Compares 2 U"],
+[1990, "MC Hammer", "U Can't Touch This"],
+[1990, "Scorpions", "Wind of Change"],
+[1991, "Nirvana", "Smells Like Teen Spirit"],
+[1991, "R.E.M.", "Losing My Religion"],
+[1991, "Luz Casal", "Piensa en mí"],
+[1991, "Seguridad Social", "Chiquilla"],
+[1991, "Celtas Cortos", "20 de abril"],
+[1991, "Metallica", "Enter Sandman"],
+[1991, "Michael Jackson", "Black or White"],
+[1992, "Joaquín Sabina", "Y nos dieron las diez"],
+[1992, "Whitney Houston", "I Will Always Love You"],
+[1992, "SNAP!", "Rhythm Is a Dancer"],
+[1992, "Ace of Base", "All That She Wants"],
+[1993, "Los del Río", "Macarena"],
+[1993, "Los Rodríguez", "Sin documentos"],
+[1993, "El Último de la Fila", "Como un burro amarrado en la puerta del baile"],
+[1993, "Haddaway", "What Is Love"],
+[1993, "Corona", "The Rhythm of the Night"],
+[1994, "The Cranberries", "Zombie"],
+[1995, "Oasis", "Wonderwall"],
+[1995, "Ricky Martin", "María"],
+[1995, "Coolio", "Gangsta's Paradise"],
+[1996, "Jarabe de Palo", "La flaca"],
+[1996, "Spice Girls", "Wannabe"],
+[1996, "Rosana", "El talismán"],
+[1996, "Ella Baila Sola", "Cómo repartimos los amigos"],
+[1997, "Alejandro Sanz", "Corazón partío"],
+[1997, "Céline Dion", "My Heart Will Go On"],
+[1997, "Backstreet Boys", "Everybody (Backstreet's Back)"],
+[1997, "Aqua", "Barbie Girl"],
+[1997, "The Verve", "Bitter Sweet Symphony"],
+[1998, "Cher", "Believe"],
+[1998, "Britney Spears", "...Baby One More Time"],
+[1998, "La Oreja de Van Gogh", "El 28"],
+[1998, "Ricky Martin", "La copa de la vida"],
+[1998, "Eiffel 65", "Blue (Da Ba Dee)"],
+[1999, "Joaquín Sabina", "19 días y 500 noches"],
+[1999, "Estopa", "La raja de tu falda"],
+[1999, "Café Quijano", "La Lola"],
+[1999, "Ricky Martin", "Livin' la Vida Loca"],
+[1999, "Backstreet Boys", "I Want It That Way"],
+[1999, "Lou Bega", "Mambo No. 5"],
+[1999, "Red Hot Chili Peppers", "Californication"],
+[2000, "Bon Jovi", "It's My Life"],
+[2000, "La Oreja de Van Gogh", "París"],
+[2000, "Britney Spears", "Oops!...I Did It Again"],
+[2000, "Coldplay", "Yellow"],
+[2001, "Manu Chao", "Me gustas tú"],
+[2001, "David Civera", "Dile que la quiero"],
+[2001, "Álex Ubago", "Sin miedo a nada"],
+[2001, "Kylie Minogue", "Can't Get You Out of My Head"],
+[2001, "Shakira", "Whenever, Wherever"],
+[2002, "Las Ketchup", "Aserejé"],
+[2002, "Chayanne", "Torero"],
+[2002, "David Bisbal", "Ave María"],
+[2002, "Amaral", "Sin ti no soy nada"],
+[2002, "Eminem", "Lose Yourself"],
+[2002, "Avril Lavigne", "Complicated"],
+[2003, "Fito & Fitipaldis", "Soldadito marinero"],
+[2003, "La Oreja de Van Gogh", "Rosas"],
+[2003, "The White Stripes", "Seven Nation Army"],
+[2003, "Beyoncé", "Crazy in Love"],
+[2003, "Evanescence", "Bring Me to Life"],
+[2003, "O-Zone", "Dragostea Din Tei"],
+[2003, "The Killers", "Mr. Brightside"],
+[2004, "Juanes", "La camisa negra"],
+[2004, "David Bisbal", "Bulería"],
+[2004, "Daddy Yankee", "Gasolina"],
+[2004, "Green Day", "American Idiot"],
+[2005, "El Canto del Loco", "Zapatillas"],
+[2005, "Shakira", "La tortura"],
+[2005, "Amaral", "El universo sobre mí"],
+[2005, "Pereza", "Princesas"],
+[2005, "Melendi", "Caminando por la vida"],
+[2005, "Madonna", "Hung Up"],
+[2006, "Julieta Venegas", "Me voy"],
+[2006, "La Quinta Estación", "Me muero"],
+[2006, "Shakira", "Hips Don't Lie"],
+[2006, "Gnarls Barkley", "Crazy"],
+[2006, "Amy Winehouse", "Rehab"],
+[2007, "Juanes", "Me enamora"],
+[2007, "Rihanna", "Umbrella"],
+[2008, "Coldplay", "Viva la Vida"],
+[2008, "Rodolfo Chikilicuatre", "Baila el Chiki Chiki"],
+[2008, "Katy Perry", "I Kissed a Girl"],
+[2008, "Beyoncé", "Single Ladies (Put a Ring on It)"],
+[2008, "Lady Gaga", "Poker Face"],
+[2009, "Black Eyed Peas", "I Gotta Feeling"],
+[2009, "Macaco", "Moving"],
+[2009, "Lady Gaga", "Bad Romance"],
+[2010, "Shakira", "Waka Waka (This Time for Africa)"],
+[2010, "Adele", "Rolling in the Deep"],
+[2010, "Pablo Alborán", "Solamente tú"],
+[2010, "Don Omar", "Danza Kuduro"],
+[2010, "Bruno Mars", "Just the Way You Are"],
+[2011, "Michel Teló", "Ai Se Eu Te Pego"],
+[2011, "LMFAO", "Party Rock Anthem"],
+[2011, "Gotye", "Somebody That I Used to Know"],
+[2011, "Avicii", "Levels"],
+[2011, "Carly Rae Jepsen", "Call Me Maybe"],
+[2012, "PSY", "Gangnam Style"],
+[2013, "Daft Punk", "Get Lucky"],
+[2013, "Marc Anthony", "Vivir mi vida"],
+[2013, "Avicii", "Wake Me Up"],
+[2013, "Pharrell Williams", "Happy"],
+[2014, "Enrique Iglesias", "Bailando"],
+[2014, "Mark Ronson", "Uptown Funk"],
+[2014, "Taylor Swift", "Shake It Off"],
+[2014, "Ed Sheeran", "Thinking Out Loud"],
+[2015, "Nicky Jam", "El perdón"],
+[2015, "Adele", "Hello"],
+[2015, "Justin Bieber", "Sorry"],
+[2016, "Alvaro Soler", "Sofia"],
+[2016, "Carlos Vives", "La bicicleta"],
+[2016, "Sia", "Cheap Thrills"],
+[2017, "Luis Fonsi", "Despacito"],
+[2017, "Ed Sheeran", "Shape of You"],
+[2017, "J Balvin", "Mi gente"],
+[2017, "Imagine Dragons", "Believer"],
+[2018, "ROSALÍA", "Malamente"],
+[2018, "Aitana", "Lo malo"],
+[2018, "Lady Gaga", "Shallow"],
+[2019, "The Weeknd", "Blinding Lights"],
+[2019, "ROSALÍA", "Con altura"],
+[2019, "KAROL G", "Tusa"],
+[2019, "Tones And I", "Dance Monkey"],
+[2019, "Billie Eilish", "bad guy"],
+[2020, "Bad Bunny", "Dákiti"],
+[2020, "C. Tangana", "Tú me dejaste de querer"],
+[2020, "Dua Lipa", "Levitating"],
+[2020, "BTS", "Dynamite"],
+[2021, "Rauw Alejandro", "Todo de Ti"],
+[2021, "Adele", "Easy On Me"],
+[2021, "Olivia Rodrigo", "good 4 u"],
+[2022, "Chanel", "SloMo"],
+[2022, "Bizarrap", "Quevedo: Bzrp Music Sessions, Vol. 52"],
+[2022, "ROSALÍA", "Despechá"],
+[2022, "Bad Bunny", "Tití me preguntó"],
+[2022, "Manuel Turizo", "La bachata"],
+[2022, "Iñigo Quintero", "Si no estás"],
+[2022, "Harry Styles", "As It Was"],
+[2023, "Miley Cyrus", "Flowers"],
+[2023, "Shakira", "Shakira: Bzrp Music Sessions, Vol. 53"],
+[2023, "Peso Pluma", "Ella baila sola"],
+[2023, "Dua Lipa", "Dance The Night"],
+[2024, "Sabrina Carpenter", "Espresso"],
+[2024, "Billie Eilish", "BIRDS OF A FEATHER"],
+[2024, "ROSÉ", "APT."],
+[2024, "Benson Boone", "Beautiful Things"],
+[2025, "Bad Bunny", "DtMF"],
+[2025, "Melody", "Esa diva"],
+[2025, "Alex Warren", "Ordinary"],
+[2025, "Lady Gaga", "Abracadabra"]
 ];
 
 /* ---------- utilidades ---------- */
@@ -169,12 +369,13 @@ async function token(force){
   }
   return db.get('token').access;
 }
-async function api(path, method='GET', body, retried){
+async function api(path, method='GET', body, retried, tries=0){
   let r;
   const access = await token(retried);
   try{ r = await fetch('https://api.spotify.com/v1'+path, {method, headers:{Authorization:'Bearer '+access, ...(body?{'Content-Type':'application/json'}:{})}, body: body && JSON.stringify(body)}); }
   catch{ throw new Error('No hay conexión con Spotify. Revisa internet.'); }
-  if(r.status===401 && !retried) return api(path, method, body, true);
+  if(r.status>=500 && tries<3){ await new Promise(k=>setTimeout(k, 700*(tries+1))); return api(path, method, body, retried, tries+1); }
+  if(r.status===401 && !retried) return api(path, method, body, true, tries);
   if(!r.ok){
     let msg=''; try{ msg=(await r.json()).error.message||''; }catch{}
     const e = new Error(r.status===429 ? 'Spotify pide una pausa por demasiadas peticiones. Prueba más tarde.' : `Spotify responde con un error ${r.status}${msg?': '+msg:''}`);
@@ -249,7 +450,7 @@ async function stop(buzz){
 function onTilt(e){
   if(e.beta===null || e.gamma===null) return;
   motionSeen = true;
-  if(!armed) return;
+  if(!armed || $('#dlg').open) return;
   const z = Math.cos(e.beta*Math.PI/180)*Math.cos(e.gamma*Math.PI/180);   // 1 = boca arriba, -1 = boca abajo
   if(z < -0.8){ downSince ||= Date.now(); if(Date.now()-downSince > 350){ downSince=0; play(); } }
   else downSince = 0;
@@ -276,7 +477,7 @@ async function draw(){
   while(game.deck.length){
     const s = await resolve(game.deck[game.deck.length-1]);   // si falla la red, la canción sigue en el mazo
     game.deck.pop();
-    if(s) return s;
+    if(s){ db.set('played', [...db.get('played',[]).filter(u=>u!==s.uri), s.uri].slice(-1000)); return s; }
   }
   return null;
 }
@@ -310,7 +511,24 @@ function render(){
   if(!db.get('token')) return connectView();
   if(!game) return setupView();
   ({ready:readyView, play:playView, place:placeView, reveal:revealView, end:endView})[game.phase]();
-  const q = $('#quit'); if(q) q.onclick = () => { if(q.dataset.sure){ clearInterval(tick); if(game.phase==='play') pause(); armed=false; game=null; db.del('game'); error=''; render(); loadSetup(); } else { q.dataset.sure=1; q.textContent='¿Seguro? Toca otra vez'; } };
+  const q = $('#quit'); if(q) q.onclick = () => askFinish(1);
+}
+function askFinish(step){
+  if(busy) return;
+  const d = $('#dlg');
+  d.innerHTML = `<div class="stack"><h2 id="dt">${step===1?'¿Finalizar la partida?':'¿Seguro del todo?'}</h2>
+  <p class="soft">${step===1?'Se contarán las cartas que tiene ahora cada equipo.':'La partida se cierra y no se puede retomar.'}</p>
+  <button class="sec" id="no">Seguir jugando</button><button id="yes">${step===1?'Sí, finalizar':'Finalizar definitivamente'}</button></div>`;
+  $('#no').onclick = () => d.close();
+  $('#yes').onclick = () => step===1 ? askFinish(2) : (d.close(), finish());
+  if(!d.open) d.showModal();
+}
+function finish(){
+  if(busy || !game) return;
+  const sounding = game.phase==='play';
+  if(game.phase==='reveal' && correct()) game.teams[game.turn].cards.splice(game.slot, 0, game.song);   // acierto ya revelado: cuenta
+  clearInterval(tick); armed = false; error = ''; game.phase = 'end'; game.stopped = true; save(); render(); scrollTo(0,0);
+  if(sounding) pause().then(ok => { if(!ok && game?.phase==='end'){ error='No he podido parar la canción. Páusala en Spotify.'; render(); } });
 }
 function connectView(){
   app.innerHTML = `<h1>Giradisco</h1><p>Gira el móvil, escucha la canción y colócala en su año.</p>${errHtml()}
@@ -332,11 +550,9 @@ function connectView(){
   };
 }
 async function loadSetup(){
-  setupData = {devices:[], lists:[]};
-  try{
-    const [me, dev, pl] = await Promise.all([api('/me'), devices(), api('/me/playlists?limit=50')]);
-    setupData = {devices:dev, lists:(pl.items||[]).filter(p => p && p.owner?.id===me.id)};
-  }catch(e){ fail(e); }
+  const [me, dev, pl] = await Promise.allSettled([api('/me'), devices(), api('/me/playlists?limit=50')]);
+  setupData = {devices:dev.value||[], lists:me.value && pl.value ? (pl.value.items||[]).filter(p => p && p.owner?.id===me.value.id) : []};
+  const bad = [me,dev,pl].find(x => x.status==='rejected'); if(bad && !game) fail(bad.reason);
   if(!game) render();
 }
 const form = db.get('form', {teams:['Equipo 1','Equipo 2'], secs:30, goal:10, src:'mix', device:''});
@@ -351,7 +567,7 @@ function setupView(){
   app.innerHTML = `<h1>Giradisco</h1>${errHtml()}
   <div class="stack"><h3>Equipos</h3>${form.teams.map((t,i)=>`<input class="team" aria-label="Nombre del equipo ${i+1}" maxlength="18" value="${esc(t)}">`).join('')}
   <div class="row"><button class="sec" id="less" ${form.teams.length<2?'disabled':''}>Quitar</button><button class="sec" id="more" ${form.teams.length>5?'disabled':''}>Añadir</button></div></div>
-  <div><label for="src">Canciones</label><select id="src">${opt('mix',`Mezcla de los 60 a hoy (${SONGS.length})`,form.src)}${D.lists.map(p=>opt(p.id,p.name,form.src)).join('')}</select></div>
+  <div><label for="src">Canciones</label><select id="src">${opt('mix',`Mezcla de los 50 a hoy (${SONGS.length})`,form.src)}${D.lists.map(p=>opt(p.id,p.name,form.src)).join('')}</select></div>
   <div class="row"><div><label for="secs">Suena</label><select id="secs">${[10,15,20,30,45,60,90].map(n=>opt(n,n+' segundos',form.secs)).join('')}</select></div>
   <div><label for="goal">Gana quien llegue a</label><select id="goal">${[5,7,10,12,15].map(n=>opt(n,n+' cartas',form.goal)).join('')}</select></div></div>
   <div><label for="dev">Dónde suena</label><select id="dev">${opt('','Automático',form.device)}${D.devices.map(d=>opt(d.name,d.name,form.device)).join('')}</select>
@@ -365,6 +581,10 @@ function setupView(){
   $('#out').onclick = () => { db.del('token'); error=''; render(); };
   $('#start').onclick = start;
 }
+function makeDeck(src){   // las que aún no han sonado salen primero
+  const played = new Set(db.get('played',[])), uris = db.get('uris',{}), was = s => played.has(s.uri || uris[s.a+'|'+s.t]);
+  return [...shuffle(src.filter(was)), ...shuffle(src.filter(s=>!was(s)))];
+}
 async function start(){
   if(busy) return;
   readForm(); busy = true; error=''; render(); keepAwake(); await askMotion();
@@ -372,14 +592,14 @@ async function start(){
     const src = form.src==='mix' ? SONGS.map(([y,a,t])=>({y,a,t})) : await loadPlaylist(form.src);
     if(src.length < form.teams.length*2+1) throw new Error('Esa lista tiene muy pocas canciones para jugar. Elige otra.');
     game = {teams:form.teams.map((n,i)=>({name:n.trim()||'Equipo '+(i+1), cards:[]})), turn:0, goal:form.goal, secs:form.secs,
-      device:(setupData?.devices||[]).find(d=>d.name===form.device)?.id||'', deviceName:form.device, deck:shuffle(src), song:null, slot:null, phase:'ready'};
+      device:(setupData?.devices||[]).find(d=>d.name===form.device)?.id||'', deviceName:form.device, deck:makeDeck(src), song:null, slot:null, phase:'ready'};
     for(const t of game.teams){ const s = await draw(); if(!s) throw new Error('No he encontrado suficientes canciones en Spotify.'); t.cards.push(s); }
     game.song = await draw(); if(!game.song) throw new Error('No he encontrado suficientes canciones en Spotify.');
     save(); armed = listening;
   }catch(e){ game = null; fail(e); }
   busy = false; render();
 }
-const head = () => `<div class="top"><h2>${esc(game.teams[game.turn].name)}</h2><button class="link" id="quit">Salir</button></div>${scores()}${errHtml()}`;
+const head = () => `<div class="top"><h2>${esc(game.teams[game.turn].name)}</h2><button class="link" id="quit">Finalizar partida</button></div>${scores()}${errHtml()}`;
 function readyView(){
   app.innerHTML = head()+`<div class="disc"><div><b>${game.secs}</b></div></div>
   <h2 style="text-align:center">${busy?'Un momento…':armed?'Pon el móvil boca abajo':'Todo listo'}</h2>
@@ -419,7 +639,7 @@ function revealView(){
 }
 function endView(){
   const max = Math.max(...game.teams.map(t=>t.cards.length)), w = game.teams.filter(t=>t.cards.length===max);
-  app.innerHTML = `<h1>${w.length>1?'¡Empate!':'¡Gana '+esc(w[0].name)+'!'}</h1>${max<game.goal?'<p>Se han acabado las canciones.</p>':''}${scores()}
+  app.innerHTML = `<h1>${w.length>1?'¡Empate!':'¡Gana '+esc(w[0].name)+'!'}</h1>${errHtml()}${game.stopped?'<p>Partida finalizada antes de tiempo.</p>':max<game.goal?'<p>Se han acabado las canciones.</p>':''}${scores()}
   <div class="tl">${w[0].cards.map(c=>cardHtml(c)).join('')}</div><button id="new" class="push">Nueva partida</button>`;
   $('#new').onclick = () => { game=null; db.del('game'); error=''; render(); loadSetup(); };
 }
