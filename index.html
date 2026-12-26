@@ -326,6 +326,104 @@ const SONGS = [
 [2025, "Alex Warren", "Ordinary"],
 [2025, "Lady Gaga", "Abracadabra"]
 ];
+/* ---------- CINE, SERIES Y DIBUJOS: [año, "artista" (vacío si no se sabe), "título", "película o serie", [otros títulos posibles en Spotify]]
+   Películas: año de la película. Series y dibujos: año en que se vieron en España ---------- */
+const TV = [
+[1962, "Marisol", "Tómbola", "Tómbola"],
+[1963, "Henry Mancini", "The Pink Panther Theme", "La pantera rosa"],
+[1964, "", "Vamos a la cama", "La familia Telerín"],
+[1964, "", "Supercalifragilisticoespialidoso", "Mary Poppins"],
+[1965, "Rocío Dúrcal", "Más bonita que ninguna", "Más bonita que ninguna"],
+[1966, "Ennio Morricone", "The Good, the Bad and the Ugly", "El bueno, el feo y el malo"],
+[1967, "", "Busca lo más vital", "El libro de la selva"],
+[1973, "Gaby, Fofó y Miliki", "Había una vez un circo", "El gran circo de TVE"],
+[1973, "Gaby, Fofó y Miliki", "Hola Don Pepito", "El gran circo de TVE", ["Hola Don Pepito, Hola Don José"]],
+[1974, "", "Vickie el vikingo", "Vickie el vikingo", ["Vicky el vikingo"]],
+[1974, "Antón García Abril", "El hombre y la tierra", "El hombre y la tierra"],
+[1975, "", "Abuelito dime tú", "Heidi", ["Heidi"]],
+[1976, "Waldo de los Ríos", "Curro Jiménez", "Curro Jiménez"],
+[1976, "Bill Conti", "Gonna Fly Now", "Rocky"],
+[1977, "", "Marco", "Marco, de los Apeninos a los Andes", ["En un puerto italiano", "Somos Marco y Amedio"]],
+[1977, "John Williams", "Star Wars", "La guerra de las galaxias", ["Main Title"]],
+[1977, "Bee Gees", "Night Fever", "Fiebre del sábado noche"],
+[1978, "", "La abeja Maya", "La abeja Maya"],
+[1978, "", "Mazinger Z", "Mazinger Z"],
+[1978, "John Travolta", "You're the One That I Want", "Grease"],
+[1978, "John Travolta", "Summer Nights", "Grease"],
+[1979, "Botones", "Sancho, Quijote", "Don Quijote de la Mancha (dibujos)", ["Quijote y Sancho", "Don Quijote"]],
+[1979, "", "Érase una vez el hombre", "Érase una vez… el hombre"],
+[1980, "Parchís", "Comando G", "Comando G"],
+[1980, "", "Ruy, el pequeño Cid", "Ruy, el pequeño Cid"],
+[1980, "Irene Cara", "Fame", "Fama"],
+[1981, "Carmelo Bernaola", "Verano azul", "Verano azul"],
+[1981, "John Williams", "Raiders March", "En busca del arca perdida", ["The Raiders March"]],
+[1982, "", "D'Artacán y los tres mosqueperros", "D'Artacán y los tres mosqueperros", ["Dartacán y los tres mosqueperros", "Dartacán"]],
+[1982, "Joe Cocker", "Up Where We Belong", "Oficial y caballero"],
+[1982, "Vangelis", "End Titles", "Blade Runner", ["Blade Runner"]],
+[1983, "Mocedades", "La vuelta al mundo de Willy Fog", "La vuelta al mundo de Willy Fog"],
+[1983, "Irene Cara", "Flashdance... What a Feeling", "Flashdance", ["What a Feeling"]],
+[1984, "Alaska", "Abracadabra", "La bola de cristal"],
+[1984, "Kenny Loggins", "Footloose", "Footloose"],
+[1984, "Limahl", "Never Ending Story", "La historia interminable", ["The NeverEnding Story"]],
+[1985, "", "Soy un gnomo", "David el gnomo", ["David el gnomo"]],
+[1985, "Mike Post", "The A-Team", "El equipo A", ["Theme from the A-Team"]],
+[1985, "Stu Phillips", "Knight Rider", "El coche fantástico"],
+[1985, "Huey Lewis", "The Power of Love", "Regreso al futuro"],
+[1986, "Berlin", "Take My Breath Away", "Top Gun"],
+[1987, "Bill Medley", "(I've Had) The Time of My Life", "Dirty Dancing", ["The Time of My Life"]],
+[1987, "Los Lobos", "La Bamba", "La bamba"],
+[1989, "", "Bajo el mar", "La sirenita"],
+[1990, "", "Campeones", "Campeones: Oliver y Benji", ["Oliver y Benji"]],
+[1990, "", "Los Fruittis", "Los Fruittis", ["Los Frutis"]],
+[1991, "", "Chicho Terremoto", "Chicho Terremoto"],
+[1991, "", "Bella y Bestia son", "La bella y la bestia", ["La bella y la bestia"]],
+[1991, "Luz Casal", "Un año de amor", "Tacones lejanos"],
+[1992, "", "Un mundo ideal", "Aladdín"],
+[1993, "", "Sailor Moon", "Sailor Moon"],
+[1994, "", "El ciclo de la vida", "El rey león"],
+[1994, "", "Hakuna Matata", "El rey león"],
+[1995, "", "Médico de familia", "Médico de familia"],
+[1995, "", "Hay un amigo en mí", "Toy Story"],
+[1995, "", "Colores en el viento", "Pocahontas"],
+[1995, "Tina Turner", "GoldenEye", "GoldenEye"],
+[1996, "Larry Mullen", "Theme from Mission: Impossible", "Misión: Imposible", ["Mission: Impossible"]],
+[1997, "Ricky Martin", "No importa la distancia", "Hércules"],
+[1997, "Will Smith", "Men in Black", "Men in Black"],
+[1998, "", "Voy a hacer todo un hombre de ti", "Mulán"],
+[1998, "Aerosmith", "I Don't Want to Miss a Thing", "Armageddon"],
+[1999, "", "Hazte con todos", "Pokémon", ["Pokémon"]],
+[1999, "Phil Collins", "En mi corazón vivirás", "Tarzán"],
+[2000, "", "Digimon", "Digimon"],
+[2001, "Smash Mouth", "I'm a Believer", "Shrek"],
+[2001, "John Williams", "Hedwig's Theme", "Harry Potter y la piedra filosofal"],
+[2002, "UPA Dance", "Sámbame", "Un paso adelante"],
+[2002, "UPA Dance", "Morenita", "Un paso adelante"],
+[2003, "Los Lunnis", "Nos vamos a la cama", "Los Lunnis"],
+[2003, "Fran Perea", "1 más 1 son 7", "Los Serrano", ["Uno más uno son siete"]],
+[2003, "Fran Perea", "La vida al revés", "Los Serrano"],
+[2003, "", "Aquí no hay quien viva", "Aquí no hay quien viva"],
+[2003, "Klaus Badelt", "He's a Pirate", "Piratas del Caribe"],
+[2004, "Jorge Drexler", "Al otro lado del río", "Diarios de motocicleta"],
+[2006, "Hannah Montana", "The Best of Both Worlds", "Hannah Montana"],
+[2006, "Estrella Morente", "Volver", "Volver"],
+[2007, "", "La que se avecina", "La que se avecina"],
+[2008, "Despistaos", "Física o química", "Física o química"],
+[2011, "Ramin Djawadi", "Game of Thrones", "Juego de tronos", ["Main Title"]],
+[2012, "Martina Stoessel", "En mi mundo", "Violetta"],
+[2012, "Adele", "Skyfall", "Skyfall"],
+[2013, "Gisela", "¡Suéltalo!", "Frozen"],
+[2013, "", "Hazme un muñeco de nieve", "Frozen"],
+[2014, "David Bisbal", "No te marches jamás", "Ocho apellidos vascos"],
+[2016, "Kyle Dixon & Michael Stein", "Stranger Things", "Stranger Things"],
+[2016, "", "Qué hay más allá", "Vaiana"],
+[2016, "Ryan Gosling", "City of Stars", "La La Land"],
+[2017, "Cecilia Krull", "My Life Is Going On", "La casa de papel"],
+[2017, "", "Recuérdame", "Coco"],
+[2017, "Keala Settle", "This Is Me", "El gran showman"],
+[2018, "Coque Malla", "Este es el momento", "Campeones"],
+[2019, "Gisela", "Mucho más allá", "Frozen II"],
+[2021, "", "No se habla de Bruno", "Encanto"]
+];
 
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s), app = $('#app');
@@ -387,17 +485,31 @@ async function api(path, method='GET', body, retried, tries=0){
 
 /* ---------- catálogo ---------- */
 const fixYear = s => ({...s, y:(db.get('years',{}))[s.uri] || s.y});
+function pick(items, s, title){
+  const a = norm(s.a), t = norm(title.replace(/\(.*?\)/g,'')) || norm(title), all = x => x.name+' '+(x.album?.name||'')+' '+x.artists.map(z=>z.name).join(' ');
+  const bad = /karaoke|tribut|\blive\b|en vivo|directo|remix|cover|instrumental|acoustic|acustic/i;
+  const fake = /karaoke|tribut|remix|cover|instrumental|medley|super banda|piano|lullab|nana|8.?bit|lo-?fi|latin/i;
+  const ok = items.filter(x => x && x.is_playable!==false);
+  const byArtist = !a ? [] : ok.filter(x => x.artists.some(z => { const n=norm(z.name); return n && (n.includes(a) || a.includes(n)); }) && norm(x.name).includes(t));
+  if(byArtist.length) return byArtist.find(x => !bad.test(all(x))) || byArtist[0];
+  if(!s.o) return null;
+  // cine y tele: sin artista seguro, el resultado tiene que mencionar la obra o ser de una banda sonora o recopilatorio de tele
+  const work = norm(s.o), tele = /banda sonora|soundtrack|castellano|televisi|\btv\b|\btele\b|series|dibujos|sinton/i;
+  const byWork = ok.filter(x => norm(x.name).startsWith(t) && !fake.test(all(x)) && (norm(all(x)).includes(work) || tele.test(all(x))));
+  return byWork.find(x => /castellano|espa[nñ]ol/i.test(all(x))) || byWork[0] || null;
+}
 async function resolve(s){
   if(s.uri) return fixYear(s);
   const cache = db.get('uris', {}), key = s.a+'|'+s.t;
+  if(cache[key]===0) return null;   // no está en Spotify o se descartó
   if(!cache[key]){
-    const res = await api('/search?'+new URLSearchParams({q:`${s.t} ${s.a}`, type:'track', limit:'10'}));
-    const a = norm(s.a), t = norm(s.t.replace(/\(.*?\)/g,'')) || norm(s.t);
-    const bad = /karaoke|tribute|\blive\b|en vivo|en directo|directo|remix|cover|instrumental|acoustic|acustic/i;
-    const good = res.tracks.items.filter(x => x && x.is_playable!==false && x.artists.some(z => norm(z.name).includes(a) || a.includes(norm(z.name))) && norm(x.name).includes(t));
-    const hit = good.find(x => !bad.test(x.name+' '+(x.album?.name||''))) || good[0];
+    let hit = null;
+    for(const title of [s.t, ...(s.alt||[])]){
+      const res = await api('/search?'+new URLSearchParams({q:`${title} ${s.a||s.o}`, type:'track', limit:'10'}));
+      if(hit = pick(res.tracks.items, s, title)) break;
+    }
+    cache[key] = hit ? hit.uri : 0; db.set('uris', cache);
     if(!hit) return null;
-    cache[key] = hit.uri; db.set('uris', cache);
   }
   return fixYear({...s, uri:cache[key]});
 }
@@ -501,7 +613,7 @@ function nextTurn(){
 }
 
 /* ---------- pantallas ---------- */
-const cardHtml = (s,n) => `<div class="card${n?' new':''}"><b>${s.y}</b><span><strong>${esc(s.t)}</strong><br>${esc(s.a)}</span></div>`;
+const cardHtml = (s,n) => `<div class="card${n?' new':''}"><b>${s.y}</b><span><strong>${esc(s.t)}</strong><br>${esc([s.a,s.o].filter(Boolean).join(' · '))}</span></div>`;
 const errHtml = () => !error ? '' : `<div class="err" role="alert">${error==='nodev'
   ? 'No encuentro Spotify abierto. <a href="spotify:">Abre Spotify</a>, dale a reproducir a cualquier canción un segundo, vuelve aquí e inténtalo otra vez.' : esc(error)}</div>`;
 const scores = () => `<div class="scores">${game.teams.map((t,i)=>`<span class="${i===game.turn&&game.phase!=='end'?'on':''}">${esc(t.name)} ${t.cards.length}/${game.goal}</span>`).join('')}</div>`;
@@ -567,7 +679,7 @@ function setupView(){
   app.innerHTML = `<h1>Giradisco</h1>${errHtml()}
   <div class="stack"><h3>Equipos</h3>${form.teams.map((t,i)=>`<input class="team" aria-label="Nombre del equipo ${i+1}" maxlength="18" value="${esc(t)}">`).join('')}
   <div class="row"><button class="sec" id="less" ${form.teams.length<2?'disabled':''}>Quitar</button><button class="sec" id="more" ${form.teams.length>5?'disabled':''}>Añadir</button></div></div>
-  <div><label for="src">Canciones</label><select id="src">${opt('mix',`Mezcla de los 50 a hoy (${SONGS.length})`,form.src)}${D.lists.map(p=>opt(p.id,p.name,form.src)).join('')}</select></div>
+  <div><label for="src">Canciones</label><select id="src">${opt('mix',`Mezcla de los 50 a hoy (${SONGS.length})`,form.src)}${opt('tv',`Cine, series y dibujos (${TV.length})`,form.src)}${opt('todo',`Todo junto (${SONGS.length+TV.length})`,form.src)}${D.lists.map(p=>opt(p.id,p.name,form.src)).join('')}</select></div>
   <div class="row"><div><label for="secs">Suena</label><select id="secs">${[10,15,20,30,45,60,90].map(n=>opt(n,n+' segundos',form.secs)).join('')}</select></div>
   <div><label for="goal">Gana quien llegue a</label><select id="goal">${[5,7,10,12,15].map(n=>opt(n,n+' cartas',form.goal)).join('')}</select></div></div>
   <div><label for="dev">Dónde suena</label><select id="dev">${opt('','Automático',form.device)}${D.devices.map(d=>opt(d.name,d.name,form.device)).join('')}</select>
@@ -589,7 +701,8 @@ async function start(){
   if(busy) return;
   readForm(); busy = true; error=''; render(); keepAwake(); await askMotion();
   try{
-    const src = form.src==='mix' ? SONGS.map(([y,a,t])=>({y,a,t})) : await loadPlaylist(form.src);
+    const own = {mix:SONGS, tv:TV, todo:[...SONGS,...TV]}[form.src];
+    const src = own ? own.map(([y,a,t,o,alt])=>({y,a,t,o,alt})) : await loadPlaylist(form.src);
     if(src.length < form.teams.length*2+1) throw new Error('Esa lista tiene muy pocas canciones para jugar. Elige otra.');
     game = {teams:form.teams.map((n,i)=>({name:n.trim()||'Equipo '+(i+1), cards:[]})), turn:0, goal:form.goal, secs:form.secs,
       device:(setupData?.devices||[]).find(d=>d.name===form.device)?.id||'', deviceName:form.device, deck:makeDeck(src), song:null, slot:null, phase:'ready'};
@@ -628,12 +741,17 @@ function placeView(){
 }
 function revealView(){
   const ok = correct(), s = game.song;
-  app.innerHTML = head()+`<div class="reveal"><div class="y">${s.y}</div><h2>${esc(s.t)}</h2><p>${esc(s.a)}</p></div>
+  app.innerHTML = head()+`<div class="reveal"><div class="y">${s.y}</div><h2>${esc(s.t)}</h2>${s.a?`<p>${esc(s.a)}</p>`:''}${s.o?`<p><strong>${esc(s.o)}</strong></p>`:''}</div>
   <p class="verdict ${ok?'ok':'ko'}">${ok?'¡Acierto! Carta para vosotros':'No es ahí. Carta fuera'}</p>
-  <button class="link" id="fix">Corregir el año</button>
+  <div class="row"><button class="link" id="fix">Corregir el año</button><button class="link" id="wrong" ${busy?'disabled':''}>No era esta canción</button></div>
   <div id="fixbox" class="row" hidden><input id="yr" type="number" inputmode="numeric" aria-label="Año correcto" value="${s.y}"><button id="yok">Guardar</button></div>
   <button id="next" class="push" ${busy?'disabled':''}>${game.teams.length>1?'Siguiente equipo':'Siguiente canción'}</button>`;
   $('#fix').onclick = () => { $('#fixbox').hidden=false; $('#yr').focus(); };
+  $('#wrong').onclick = () => {   // versión equivocada: no vuelve a salir y el mismo equipo juega otra
+    if(busy) return;
+    const m = db.get('uris',{}), k = s.a+'|'+s.t; if(m[k]){ m[k]=0; db.set('uris',m); }
+    askMotion(); keepAwake(); nextSong(); scrollTo(0,0);
+  };
   $('#yok').onclick = () => { const y=+$('#yr').value; if(y>=1900 && y<=2100){ s.y=y; const m=db.get('years',{}); m[s.uri]=y; db.set('years',m); save(); } render(); };
   $('#next').onclick = () => { askMotion(); keepAwake(); nextTurn(); scrollTo(0,0); };
 }
