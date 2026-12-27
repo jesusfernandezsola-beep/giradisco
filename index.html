@@ -444,7 +444,7 @@ const db = {
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/,'');
-const CHIPS = 2, MAXCHIPS = 5;   // fichas al empezar y máximo por equipo
+const CHIPS = 2, MAXCHIPS = 5, PRICE = 3;   // fichas al empezar, máximo por equipo y precio de una carta
 let game = db.get('game'), error = '', busy = false, setupData = null;
 if(game){ game.teams.forEach(t => t.chips ??= CHIPS); game.bets ??= []; }
 const save = () => db.set('game', game);
@@ -625,6 +625,23 @@ function settle(){
   const T = game.teams[game.turn];
   if(game.named) T.chips = Math.min(MAXCHIPS, T.chips+1);
 }
+const canBuy = () => game.teams.length>1 && game.song && !busy && game.phase==='ready' && game.teams[game.turn].chips>=PRICE;
+function askBuy(){
+  if(!canBuy()) return;
+  const d = $('#dlg'), T = game.teams[game.turn];
+  d.innerHTML = `<div class="stack"><h2 id="dt">¿Comprar una carta?</h2>
+  <p class="soft">${esc(T.name)} paga ${PRICE} fichas y se lleva una carta ya colocada. Después juega su turno normal.</p>
+  <button id="yes">Pagar ${PRICE} fichas</button><button class="sec" id="no">No comprar</button></div>`;
+  $('#no').onclick = () => d.close();
+  $('#yes').onclick = () => { d.close(); buy(); };
+  if(!d.open) d.showModal();
+}
+function buy(){
+  if(!canBuy()) return;
+  const T = game.teams[game.turn], i = T.cards.findIndex(c => c.y>game.song.y);
+  armed = false; error = ''; T.chips -= PRICE; T.cards.splice(i<0?T.cards.length:i, 0, game.song);
+  game.phase = 'bought'; save(); render(); scrollTo(0,0);
+}
 function nextTurn(){
   if(busy) return;
   settle();
@@ -643,7 +660,7 @@ function render(){
   app.className = game?.phase==='play' && db.get('token') ? 'playing' : '';
   if(!db.get('token')) return connectView();
   if(!game) return setupView();
-  ({ready:readyView, play:playView, place:placeView, bet:betView, reveal:revealView, end:endView})[game.phase]();
+  ({ready:readyView, play:playView, place:placeView, bet:betView, bought:boughtView, reveal:revealView, end:endView})[game.phase]();
   const q = $('#quit'); if(q) q.onclick = () => askFinish(1);
 }
 function askFinish(step){
@@ -711,7 +728,8 @@ function setupView(){
   <li>Los rivales pueden gritar «¡Giradisco!» y apostar una ficha a otro hueco libre de esa línea.</li>
   <li>Si el equipo del turno acierta, se queda la carta. Si falla, se la lleva el rival que haya acertado.</li>
   <li>La ficha apostada se gasta siempre. Cada equipo empieza con ${CHIPS} y puede tener ${MAXCHIPS} como mucho.</li>
-  <li>El equipo del turno gana una ficha si dijo el título exacto y el cantante, aunque falle el año. Si la canción no muestra cantante, vale la película o la serie.</li></ol></details>
+  <li>El equipo del turno gana una ficha si dijo el título exacto y el cantante, aunque falle el año. Si la canción no muestra cantante, vale la película o la serie.</li>
+  <li>Con ${PRICE} fichas, el equipo del turno puede comprar una carta antes de escuchar. Se coloca sola y después juega su turno.</li></ol></details>
   <button id="start" class="push" ${busy?'disabled':''}>${busy?'Preparando canciones…':'Empezar partida'}</button>
   <button class="link" id="out">Desconectar Spotify</button>`;
   $('#less').onclick = () => { readForm(); form.teams.pop(); render(); };
@@ -751,10 +769,19 @@ function readyView(){
   <p class="soft" style="text-align:center">${armed?'La canción empieza al girarlo y se para sola.':'Toca el botón y después gira el móvil.'}</p>
   <div class="stack push">${armed?'':`<button id="arm" ${busy?'disabled':''}>Preparar el giro</button>`}
   <button class="sec" id="now" ${busy?'disabled':''}>Reproducir sin girar</button>
+  ${canBuy()?`<button class="sec" id="buy">Comprar carta por ${PRICE} fichas</button>`:''}
   <button class="link" id="skip" ${busy?'disabled':''}>Cambiar de canción</button></div>`;
   if(!armed) $('#arm').onclick = async () => { await askMotion(); keepAwake(); error=''; armed=true; downSince=0; render(); setTimeout(()=>{ if(!motionSeen && armed){ error='Este móvil no me deja leer el giro. Usa «Reproducir sin girar».'; render(); } },2500); };
   $('#now').onclick = () => { keepAwake(); play(); };
+  if($('#buy')) $('#buy').onclick = askBuy;
   $('#skip').onclick = () => { askMotion(); nextSong(); };
+}
+function boughtView(){
+  const s = game.song, T = game.teams[game.turn], won = T.cards.length>=game.goal;
+  app.innerHTML = head()+`<div class="reveal"><div class="y">${s.y}</div><h2>${esc(s.t)}</h2>${s.a?`<p>${esc(s.a)}</p>`:''}${s.o?`<p><strong>${esc(s.o)}</strong></p>`:''}</div>
+  <p class="verdict ok">Carta comprada para ${esc(T.name)}</p>
+  <button id="go" class="push">${won?'Ver el resultado':'Jugar el turno'}</button>`;
+  $('#go').onclick = () => { if(won){ game.phase='end'; save(); render(); } else { askMotion(); keepAwake(); nextSong(); } scrollTo(0,0); };
 }
 function playView(){
   app.innerHTML = head()+`<div class="disc"><div><span class="face"></span></div><b id="secs">${Math.max(0,Math.ceil((deadline-Date.now())/1000))}</b></div>
